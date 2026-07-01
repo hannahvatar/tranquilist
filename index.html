@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tranquilist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#F4F4EF;
+  --surface:#FFFFFF;
+  --border:#E7E7E0;
+  --ink:#15150F;
+  --ink-soft:#76766C;
+  --ink-faint:#A8A89C;
+  --neon:#E1FF3C;
+  --neon-hover:#D2F022;
+  --neon-ink:#15150F;
+  --dark:#15150F;
+  --anabelle:#1F51FF;
+  --terry:#16A34A;
+  --ruby:#D6188C;
+  --good:#1F9D55;
+  --good-bg:#E7F7ED;
+  --warn:#E0483E;
+  --warn-bg:#FCEAE8;
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:10px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Inter',sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important;}
+}
+
+button, input, select, textarea{font-family:inherit;}
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+  outline:2.5px solid var(--dark);
+  outline-offset:2px;
+}
+
+.board{
+  max-width:760px;
+  margin:0 auto;
+  padding:28px 20px 70px;
+}
+
+/* header */
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:22px;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.wordmark{
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-0.03em;
+  margin:0;
+}
+.wordmark span{
+  display:inline-block;
+  background:var(--neon);
+  border-radius:6px;
+  padding:0 6px;
+  margin-left:2px;
+}
+.tagline{
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+.week-pill{
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink-soft);
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:7px 14px;
+  border-radius:999px;
+}
+
+/* segmented tabs */
+.tabs{
+  display:flex;
+  background:#EAEAE3;
+  border-radius:999px;
+  padding:4px;
+  margin-bottom:24px;
+  gap:2px;
+}
+.tab-btn{
+  flex:1;
+  border:none;
+  background:transparent;
+  padding:10px 8px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:13.5px;
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.tab-btn.active{
+  background:var(--neon);
+  color:var(--neon-ink);
+}
+.tab-btn:not(.active):hover{
+  color:var(--ink);
+}
+
+.panel{display:none;}
+.panel.active{display:block;}
+
+/* hero */
+.hero-card{
+  background:var(--dark);
+  color:#fff;
+  border-radius:var(--radius-lg);
+  padding:26px 24px;
+  margin-bottom:18px;
+}
+.hero-label{
+  font-size:12.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:rgba(255,255,255,0.55);
+  margin-bottom:6px;
+}
+.hero-number{
+  font-size:46px;
+  font-weight:800;
+  letter-spacing:-0.03em;
+  line-height:1;
+  color:var(--neon);
+}
+.hero-number .hero-of{
+  color:var(--neon);
+  font-size:32px;
+  font-weight:700;
+}
+.hero-sub{
+  font-size:13.5px;
+  color:rgba(255,255,255,0.6);
+  margin:6px 0 16px;
+  font-weight:500;
+}
+.progress-track{
+  width:100%;
+  height:8px;
+  background:rgba(255,255,255,0.14);
+  border-radius:999px;
+  overflow:hidden;
+}
+.progress-segments{
+  height:100%;
+  display:flex;
+}
+.progress-segment{
+  height:100%;
+  transition:width .25s ease;
+}
+.progress-segment:first-child{border-top-left-radius:999px; border-bottom-left-radius:999px;}
+
+/* people mini stats */
+.people-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+.person-stat{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:13px 12px;
+}
+.person-stat-top{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+}
+.avatar{
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:12px;
+  flex-shrink:0;
+}
+.person-name{
+  font-weight:700;
+  font-size:13.5px;
+}
+.person-count{
+  font-weight:800;
+  font-size:18px;
+  letter-spacing:-0.02em;
+}
+.person-count .of{color:var(--ink-faint); font-weight:600; font-size:14px;}
+.person-points{
+  font-size:11px;
+  color:var(--ink-faint);
+  font-weight:600;
+  margin-top:3px;
+}
+
+/* task list */
+.area-heading{
+  font-size:13px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--ink-soft);
+  margin:22px 2px 10px;
+}
+.area-heading:first-of-type{margin-top:4px;}
+.task-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:4px;
+}
+.task-row{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:14px 16px;
+}
+.task-row-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.task-name{
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:-0.01em;
+}
+.task-points{
+  font-weight:500;
+  font-size:11.5px;
+  color:var(--ink-faint);
+  letter-spacing:0;
+}
+.freq-tag{
+  font-size:10.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#EFEFE8;
+  color:var(--ink-soft);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+.claim-row{display:flex; gap:6px; flex-wrap:wrap;}
+.claim-btn{
+  flex:1;
+  min-width:64px;
+  border-radius:999px;
+  padding:8px 6px;
+  font-weight:700;
+  font-size:12.5px;
+  cursor:pointer;
+  background:#fff;
+  transition:background .12s, color .12s;
+}
+.claim-btn:disabled{
+  opacity:0.32;
+  cursor:not-allowed;
+}
+
+.daily-claim-row{align-items:flex-start;}
+.day-dropdown{
+  flex:1;
+  min-width:64px;
+  position:relative;
+}
+.day-summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  border:1.5px solid var(--border);
+  border-radius:999px;
+  padding:8px 6px;
+  font-weight:700;
+  font-size:12.5px;
+  cursor:pointer;
+  background:#fff;
+  user-select:none;
+}
+.day-chevron{
+  flex-shrink:0;
+  transition:transform .15s ease;
+}
+.day-dropdown[open] > .day-summary .day-chevron{
+  transform:rotate(180deg);
+}
+.day-summary::-webkit-details-marker{display:none;}
+.day-dropdown-panel{
+  margin-top:6px;
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+.day-option{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  font-weight:600;
+  padding:5px 4px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.day-option:hover{background:var(--bg);}
+.day-option input[type=checkbox]{width:15px; height:15px; flex-shrink:0;}
+.day-option-disabled{opacity:0.4; cursor:not-allowed;}
+.day-option-disabled:hover{background:none;}
+
+.claimed-banner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:9px 12px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:13px;
+}
+.claimed-banner button{
+  background:rgba(0,0,0,0.08);
+  border:none;
+  font-size:11px;
+  font-weight:700;
+  border-radius:999px;
+  padding:4px 10px;
+  cursor:pointer;
+  color:inherit;
+}
+
+.empty-note{
+  text-align:center;
+  color:var(--ink-soft);
+  font-size:13.5px;
+  padding:34px 14px;
+  background:var(--surface);
+  border:1px dashed var(--border);
+  border-radius:var(--radius-md);
+}
+
+/* shared section pieces */
+.section-title{
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+  margin:0 0 12px;
+}
+.list-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:18px;
+  margin-bottom:20px;
+}
+.helper-text{
+  font-size:12.5px;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+  line-height:1.5;
+}
+
+textarea#recapText{
+  width:100%;
+  min-height:220px;
+  font-family:'Inter',monospace;
+  font-size:13px;
+  padding:14px;
+  border-radius:var(--radius-md);
+  border:1.5px solid var(--border);
+  resize:vertical;
+  background:#FAFAF7;
+}
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+
+.btn{
+  border:none;
+  border-radius:999px;
+  padding:10px 18px;
+  font-weight:700;
+  font-size:13.5px;
+  cursor:pointer;
+  transition:filter .12s, background .12s;
+}
+.btn-primary{
+  background:var(--neon);
+  color:var(--neon-ink);
+}
+.btn-primary:hover{background:var(--neon-hover);}
+.btn-secondary{
+  background:#fff;
+  border:1.5px solid var(--border);
+  color:var(--ink);
+}
+.btn-secondary:hover{border-color:var(--ink-faint);}
+.btn-danger{
+  background:var(--warn-bg);
+  color:var(--warn);
+}
+
+/* weekly edit rows */
+.weekedit-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:11px 4px;
+  border-bottom:1px solid var(--border);
+  gap:10px;
+}
+.weekedit-row:last-child{border-bottom:none;}
+.weekedit-name{font-weight:600; font-size:14px;}
+.weekedit-freq{color:var(--ink-faint); font-weight:500; font-size:12px;}
+.icon-btn{
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:15px;
+  color:var(--ink-faint);
+  width:28px;height:28px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.icon-btn:hover{background:var(--warn-bg); color:var(--warn);}
+
+.add-row{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.field{
+  flex:1;
+  min-width:160px;
+  padding:10px 13px;
+  border:1.5px solid var(--border);
+  border-radius:999px;
+  font-size:13.5px;
+  background:#fff;
+}
+.field:focus{border-color:var(--ink);}
+
+
+/* full task list rows */
+.master-row{
+  display:grid;
+  grid-template-columns: 1fr 110px 100px 1fr 50px 28px;
+  gap:10px;
+  align-items:center;
+  padding:11px 2px;
+  border-bottom:1px solid var(--border);
+}
+.master-row:last-child{border-bottom:none;}
+.master-row input[type=text]{
+  font-size:13.5px;
+  padding:8px 10px;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  width:100%;
+  background:#fff;
+}
+.master-row select{
+  font-size:12.5px;
+  padding:8px 6px;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:#fff;
+}
+.months-cell{font-size:11px; color:var(--ink-soft); line-height:1.8;}
+.months-cell label{display:inline-flex; align-items:center; gap:2px; margin-right:7px;}
+.master-row input[type=checkbox]{width:16px; height:16px;}
+.col-label{font-weight:700; font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em;}
+
+.toast{
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--dark);
+  color:#fff;
+  padding:11px 22px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:13.5px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.25);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s;
+  z-index:50;
+}
+.toast.show{opacity:1;}
+
+.loading{
+  text-align:center;
+  padding:80px 20px;
+  color:var(--ink-soft);
+  font-weight:600;
+  font-size:14px;
+}
+
+@media (max-width:600px){
+  .master-row{grid-template-columns:1fr 1fr; row-gap:8px;}
+  .master-row .months-cell{grid-column:1 / -1;}
+  .wordmark{font-size:22px;}
+  .hero-number{font-size:38px;}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div id="app" class="board">
+  <div class="loading">Loading your chore board…</div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const ROOMIES = ['Anabelle','Terry','Ruby'];
+const ROOMIE_COLORS = { Anabelle:'var(--anabelle)', Terry:'var(--terry)', Ruby:'var(--ruby)' };
+// Text color used when the background is white/light (e.g. outlined claim buttons)
+const ROOMIE_TEXT_LIGHT = { Anabelle:'#1F51FF', Terry:'#0F7A38', Ruby:'#D6188C' };
+// Text color used when the background IS the roomie's accent color (avatars, claimed banners)
+const ROOMIE_TEXT_FILL = { Anabelle:'#FFFFFF', Terry:'#FFFFFF', Ruby:'#FFFFFF' };
+const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAY_KEYS = ['mon','tue','wed','thu','fri','sat','sun'];
+const DAY_LABELS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+// Point value by frequency — daily is scored per-day (1 pt/day, up to 7); weekly/monthly/seasonal are flat.
+// Point values per frequency, confirmed: daily 1 (per day), weekly 2, monthly 3, seasonal 4.
+const POINTS_BY_FREQ = { daily: 1, weekly: 2, monthly: 3, seasonal: 4 };
+
+// Max points a task instance could earn this week.
+function taskTotalPoints(t){
+  return t.freq === 'daily' ? DAY_KEYS.length : (POINTS_BY_FREQ[t.freq] || 1);
+}
+// Points actually earned so far on a task instance.
+function taskClaimedPoints(t){
+  if (t.freq === 'daily'){
+    return DAY_KEYS.filter(d => t.days && t.days[d]).length;
+  }
+  return t.claimedBy ? (POINTS_BY_FREQ[t.freq] || 1) : 0;
+}
+// Points a specific person has earned on a task instance.
+function taskPointsForPerson(t, person){
+  if (t.freq === 'daily'){
+    return DAY_KEYS.filter(d => t.days && t.days[d] === person).length;
+  }
+  return t.claimedBy === person ? (POINTS_BY_FREQ[t.freq] || 1) : 0;
+}
+
+function uid(){ return Math.random().toString(36).slice(2,9); }
+
+function defaultMasterTasks(){
+  return [
+    // Kitchen
+    {id:uid(), name:'Wipe Stove Top', area:'Kitchen', freq:'daily', months:[], active:true},
+    {id:uid(), name:'Wipe Counter Top', area:'Kitchen', freq:'daily', months:[], active:true},
+    {id:uid(), name:'Empty Compost, Rinse, Dry, and Load New Paper Towel', area:'Kitchen', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Wash, Dry and Replace Linens', area:'Kitchen', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Load and Unload Dishwasher', area:'Kitchen', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Wipe the Bottom of the Brita', area:'Kitchen', freq:'monthly', months:[], active:true},
+    {id:uid(), name:'Wipe Counter Fronts and Handles', area:'Kitchen', freq:'monthly', months:[], active:true},
+    {id:uid(), name:'Wipe Microwave Inside and Out', area:'Kitchen', freq:'monthly', months:[], active:true},
+    {id:uid(), name:'Vacuum/Wipe Inside Drawers and Under Sink', area:'Kitchen', freq:'monthly', months:[], active:true},
+    // Half Bath
+    {id:uid(), name:'Wipe Mirror', area:'Half Bath', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Wipe Counter', area:'Half Bath', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Wipe Toilet', area:'Half Bath', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Clean Toilet Bowl', area:'Half Bath', freq:'weekly', months:[], active:true},
+    // Main Floor
+    {id:uid(), name:'Dust', area:'Main Floor', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Main Vacuum', area:'Main Floor', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Edge Vacuum', area:'Main Floor', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Vileda Mop', area:'Main Floor', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Empty Garbage', area:'Main Floor', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Empty Plastic, Container, and Paper Recycling', area:'Main Floor', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Empty Little Vacuum', area:'Main Floor', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Charge Little Vacuum', area:'Main Floor', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Rag Wipe the Bits the Vileda Misses', area:'Main Floor', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Empty Cardboard Recycling', area:'Main Floor', freq:'monthly', months:[], active:true},
+    {id:uid(), name:'Empty Big Vacuum', area:'Main Floor', freq:'seasonal', months:[0,3,6,9], active:true},
+    {id:uid(), name:'Pressure Wash Deck', area:'Main Floor', freq:'seasonal', months:[2], active:true},
+    {id:uid(), name:'Rinse Deck', area:'Main Floor', freq:'seasonal', months:[5,6,7], active:true},
+    {id:uid(), name:'Wash Windows', area:'Main Floor', freq:'seasonal', months:[2,9], active:true},
+    // Main Floor Storage
+    {id:uid(), name:'Consolidate Bins', area:'Main Floor Storage', freq:'seasonal', months:[2,9], active:true},
+    {id:uid(), name:'Lift and Stack Bins', area:'Main Floor Storage', freq:'seasonal', months:[2,9], active:true},
+    // Parkade
+    {id:uid(), name:'Consolidate Bins', area:'Parkade', freq:'seasonal', months:[2,9], active:true},
+    {id:uid(), name:'Lift and Stack Bins', area:'Parkade', freq:'seasonal', months:[2,9], active:true},
+    {id:uid(), name:'Help Lift Battery', area:'Parkade', freq:'seasonal', months:[2,9], active:true},
+    {id:uid(), name:'Help Air Tires', area:'Parkade', freq:'seasonal', months:[2,9], active:true},
+    // Stairs
+    {id:uid(), name:'Vacuum Stairs and Hall', area:'Upstairs', freq:'weekly', months:[], active:true},
+    {id:uid(), name:'Steam Clean', area:'Stairs', freq:'seasonal', months:[2,9], active:true},
+    // Laundry
+    {id:uid(), name:'Empty Lint Trap and Vacuum Floor with Little Vacuum', area:'Laundry', freq:'daily', months:[], active:true},
+    // Bills
+    {id:uid(), name:'Pay Rent', area:'Bills', freq:'monthly', months:[], active:true},
+    {id:uid(), name:'Pay Internet', area:'Bills', freq:'monthly', months:[], active:true},
+    {id:uid(), name:'Pay Hydro', area:'Bills', freq:'monthly', months:[], active:true},
+    {id:uid(), name:'Pay Gas', area:'Bills', freq:'monthly', months:[], active:true},
+  ];
+}
+
+let masterTasks = [];
+let currentWeek = null;
+let activeTab = 'week';
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+// ---------- date / week logic ----------
+function getWeekStart(now){
+  const d = new Date(now);
+  const day = d.getDay();
+  const candidate = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0);
+  candidate.setDate(candidate.getDate() - day);
+  if (candidate > d){
+    candidate.setDate(candidate.getDate() - 7);
+  }
+  return candidate;
+}
+
+function formatRange(weekStart){
+  const end = new Date(weekStart);
+  end.setDate(end.getDate() + 6);
+  const opts = {month:'short', day:'numeric'};
+  return weekStart.toLocaleDateString('en-US', opts) + ' – ' + end.toLocaleDateString('en-US', opts);
+}
+
+// Groups a flat task list into { area, tasks } sections, preserving first-appearance order.
+// Tasks with no area land in a trailing "Other" group.
+function groupByArea(tasks){
+  const order = [];
+  const groups = {};
+  tasks.forEach(t=>{
+    const area = (t.area || '').trim() || 'Other';
+    if (!groups[area]){ groups[area] = []; order.push(area); }
+    groups[area].push(t);
+  });
+  return order.map(area => ({ area, tasks: groups[area] }));
+}
+
+function isDueThisWeek(task, weekStart){
+  if (!task.active) return false;
+  if (task.freq === 'daily' || task.freq === 'weekly') return true;
+  if (task.freq === 'monthly') return weekStart.getDate() <= 7;
+  if (task.freq === 'seasonal'){
+    return weekStart.getDate() <= 7 && task.months.includes(weekStart.getMonth());
+  }
+  return false;
+}
+
+function buildWeekTaskList(weekStart){
+  return masterTasks.filter(t => isDueThisWeek(t, weekStart)).map(t => {
+    const instance = {
+      id: uid(),
+      taskId: t.id,
+      name: t.name,
+      area: t.area || '',
+      freq: t.freq,
+      claimedBy: null
+    };
+    if (t.freq === 'daily'){
+      instance.days = {};
+      DAY_KEYS.forEach(d => { instance.days[d] = null; });
+    }
+    return instance;
+  });
+}
+
+// ---------- storage (Supabase) ----------
+const SUPABASE_URL = 'https://qdjjscvftuzmtgswpatu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_b4vK4ALhLjvOfUflX6mVBw_LNrUgJkV';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function dbGet(key){
+  const { data, error } = await supabaseClient.from('app_storage').select('value').eq('key', key).maybeSingle();
+  if (error) throw error;
+  return data ? data.value : null;
+}
+async function dbSet(key, value){
+  const { error } = await supabaseClient.from('app_storage').upsert({ key, value, updated_at: new Date().toISOString() });
+  if (error) throw error;
+}
+async function dbDelete(key){
+  const { error } = await supabaseClient.from('app_storage').delete().eq('key', key);
+  if (error) throw error;
+}
+
+const CATALOG_VERSION = 3; // bump this to force-replace the master task list for everyone
+
+async function loadAll(){
+  let storedVersion = 0;
+  try{
+    const v = await dbGet('catalog-version');
+    storedVersion = v ? parseInt(v, 10) : 0;
+  }catch(e){
+    storedVersion = 0;
+  }
+
+  if (storedVersion < CATALOG_VERSION){
+    masterTasks = defaultMasterTasks();
+    await saveMaster();
+    await dbSet('catalog-version', String(CATALOG_VERSION));
+    // task pool changed, so any in-progress week no longer lines up — wipe it so a clean one gets built below
+    try{ await dbDelete('current-week'); }catch(e){}
+  } else {
+    try{
+      const m = await dbGet('master-tasks');
+      masterTasks = m ? JSON.parse(m) : defaultMasterTasks();
+    }catch(e){
+      masterTasks = defaultMasterTasks();
+      await saveMaster();
+    }
+  }
+
+  try{
+    const w = await dbGet('current-week');
+    currentWeek = w ? JSON.parse(w) : null;
+  }catch(e){
+    currentWeek = null;
+  }
+
+  const expectedStart = getWeekStart(new Date());
+  const expectedISO = expectedStart.toISOString();
+
+  if (!currentWeek || currentWeek.weekStartISO !== expectedISO){
+    const rotationIndex = currentWeek ? (currentWeek.rotationIndex + 1) : 0;
+    const tasks = buildWeekTaskList(expectedStart);
+    currentWeek = {
+      weekStartISO: expectedISO,
+      rotationIndex,
+      tasks
+    };
+    await saveWeek();
+  }
+}
+
+async function saveMaster(){
+  await dbSet('master-tasks', JSON.stringify(masterTasks));
+}
+async function saveWeek(){
+  await dbSet('current-week', JSON.stringify(currentWeek));
+}
+
+// ---------- rendering ----------
+function render(){
+  const app = document.getElementById('app');
+  const weekStart = new Date(currentWeek.weekStartISO);
+  app.innerHTML = `
+    <div class="header">
+      <div>
+        <h1 class="wordmark">Tranquilist<span>.</span></h1>
+        <div class="tagline">Check your chores. Uncheck your stress.</div>
+      </div>
+      <div class="week-pill">Week of ${formatRange(weekStart)}</div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn ${activeTab==='week'?'active':''}" data-tab="week">This Week</button>
+      <button class="tab-btn ${activeTab==='edit-week'?'active':''}" data-tab="edit-week">Weekly Send</button>
+      <button class="tab-btn ${activeTab==='full'?'active':''}" data-tab="full">Full Task List</button>
+    </div>
+    <div id="panel-week" class="panel ${activeTab==='week'?'active':''}"></div>
+    <div id="panel-edit-week" class="panel ${activeTab==='edit-week'?'active':''}"></div>
+    <div id="panel-full" class="panel ${activeTab==='full'?'active':''}"></div>
+  `;
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{ activeTab = b.dataset.tab; render(); });
+  });
+  renderWeekPanel();
+  renderEditWeekPanel();
+  renderFullListPanel();
+}
+
+function renderHero(){
+  const tasks = currentWeek.tasks;
+  const totalPoints = tasks.reduce((sum, t) => sum + taskTotalPoints(t), 0);
+  const claimedPoints = tasks.reduce((sum, t) => sum + taskClaimedPoints(t), 0);
+  const pct = totalPoints ? Math.round((claimedPoints/totalPoints)*100) : 0;
+  const pointsByPerson = {};
+  ROOMIES.forEach(p => { pointsByPerson[p] = tasks.reduce((s,t)=>s+taskPointsForPerson(t,p), 0); });
+
+  return `
+    <div class="hero-card">
+      <div class="hero-label">This week</div>
+      <div class="hero-number">${pct}<span class="hero-of">%</span></div>
+      <div class="hero-sub">of this week's points claimed — ${claimedPoints}/${totalPoints} pts</div>
+      <div class="progress-track">
+        <div class="progress-segments">
+          ${ROOMIES.map(p=>{
+            const w = totalPoints ? (pointsByPerson[p]/totalPoints*100) : 0;
+            return w > 0 ? `<div class="progress-segment" style="width:${w}%; background:${ROOMIE_COLORS[p]};" title="${p}: ${pointsByPerson[p]} pts"></div>` : '';
+          }).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="people-stats">${ROOMIES.map(p=>{
+      const personPct = totalPoints ? Math.round((pointsByPerson[p]/totalPoints)*100) : 0;
+      return `<div class="person-stat">
+        <div class="person-stat-top">
+          <div class="avatar" style="background:${ROOMIE_COLORS[p]}; color:${ROOMIE_TEXT_FILL[p]}">${p[0]}</div>
+          <div class="person-name">${p}</div>
+        </div>
+        <div class="person-count">${personPct}<span class="of">%</span></div>
+        <div class="person-points">${pointsByPerson[p]} pt${pointsByPerson[p]!==1?'s':''}</div>
+      </div>`;
+    }).join('')}</div>
+  `;
+}
+
+let openDayDropdown = null; // "taskId::person" of the currently open day-picker dropdown, if any
+
+function renderDailyTaskCard(t){
+  if (!t.days){
+    t.days = {};
+    DAY_KEYS.forEach(d => { t.days[d] = null; });
+  }
+  return `<div class="task-row">
+    <div class="task-row-top">
+      <span class="task-name">${escapeHtml(t.name)} <span class="task-points">1 pt/day</span></span>
+      <span class="freq-tag">${t.freq}</span>
+    </div>
+    <div class="claim-row daily-claim-row">
+      ${ROOMIES.map(p=>{
+        const key = t.id + '::' + p;
+        const count = DAY_KEYS.filter(d => t.days[d] === p).length;
+        return `<details class="day-dropdown" data-taskid="${t.id}" data-person="${p}" ${openDayDropdown===key ? 'open' : ''}>
+          <summary class="day-summary" style="border-color:${ROOMIE_COLORS[p]}; color:${ROOMIE_TEXT_LIGHT[p]};"><span>${p}${count>0 ? ` (${count})` : ''}</span><svg class="day-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="day-dropdown-panel">
+            ${DAY_KEYS.map((d,i)=>{
+              const owner = t.days[d];
+              const isMine = owner === p;
+              const isTaken = owner && !isMine;
+              return `<label class="day-option ${isTaken?'day-option-disabled':''}">
+                <input type="checkbox" data-daycheck="${t.id}" data-day="${d}" data-person="${p}" ${isMine?'checked':''} ${isTaken?'disabled':''}>
+                ${DAY_LABELS[i]}
+              </label>`;
+            }).join('')}
+          </div>
+        </details>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderClaimTaskCard(t){
+  if (t.claimedBy){
+    return `<div class="task-row">
+      <div class="task-row-top">
+        <span class="task-name">${escapeHtml(t.name)} <span class="task-points">${taskTotalPoints(t)} pt${taskTotalPoints(t)!==1?'s':''}</span></span>
+        <span class="freq-tag">${t.freq}</span>
+      </div>
+      <div class="claimed-banner" style="background:${ROOMIE_COLORS[t.claimedBy]}; color:${ROOMIE_TEXT_FILL[t.claimedBy]}">
+        ${t.claimedBy} has this
+        <button data-unclaim="${t.id}">Undo</button>
+      </div>
+    </div>`;
+  }
+  return `<div class="task-row">
+    <div class="task-row-top">
+      <span class="task-name">${escapeHtml(t.name)} <span class="task-points">${taskTotalPoints(t)} pt${taskTotalPoints(t)!==1?'s':''}</span></span>
+      <span class="freq-tag">${t.freq}</span>
+    </div>
+    <div class="claim-row">
+      ${ROOMIES.map(p=>{
+        return `<button class="claim-btn" style="border:1.5px solid ${ROOMIE_COLORS[p]}; color:${ROOMIE_TEXT_LIGHT[p]};" data-claim="${t.id}" data-person="${p}">${p}</button>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderWeekPanel(){
+  const panel = document.getElementById('panel-week');
+  if (currentWeek.tasks.length === 0){
+    panel.innerHTML = renderHero() + `<div class="empty-note">No tasks queued for this week yet. Add some from the Full Task List tab.</div>`;
+    return;
+  }
+  const groups = groupByArea(currentWeek.tasks);
+  panel.innerHTML = renderHero() + groups.map(group => `
+    <div class="area-heading">${escapeHtml(group.area)}</div>
+    <div class="task-list">
+      ${group.tasks.map(t => t.freq === 'daily' ? renderDailyTaskCard(t) : renderClaimTaskCard(t)).join('')}
+    </div>
+  `).join('');
+
+  panel.querySelectorAll('.day-dropdown').forEach(details=>{
+    details.addEventListener('toggle', ()=>{
+      const key = details.dataset.taskid + '::' + details.dataset.person;
+      openDayDropdown = details.open ? key : (openDayDropdown === key ? null : openDayDropdown);
+    });
+  });
+  panel.querySelectorAll('[data-daycheck]').forEach(cb=>{
+    cb.addEventListener('change', async (e)=>{
+      const taskId = cb.dataset.daycheck;
+      const day = cb.dataset.day;
+      const person = cb.dataset.person;
+      const task = currentWeek.tasks.find(t=>t.id===taskId);
+      if (!task.days) task.days = {};
+      task.days[day] = e.target.checked ? person : null;
+      await saveWeek();
+      render();
+    });
+  });
+  panel.querySelectorAll('[data-claim]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const taskId = btn.dataset.claim;
+      const person = btn.dataset.person;
+      const task = currentWeek.tasks.find(t=>t.id===taskId);
+      task.claimedBy = person;
+      await saveWeek();
+      render();
+    });
+  });
+  panel.querySelectorAll('[data-unclaim]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const task = currentWeek.tasks.find(t=>t.id===btn.dataset.unclaim);
+      task.claimedBy = null;
+      await saveWeek();
+      render();
+    });
+  });
+}
+
+function renderEditWeekPanel(){
+  const panel = document.getElementById('panel-edit-week');
+  const availableToAdd = masterTasks.filter(mt => !currentWeek.tasks.some(t=>t.taskId===mt.id) && mt.active);
+  const groups = groupByArea(currentWeek.tasks);
+  panel.innerHTML = `
+    <div class="section-title">Weekly Recap</div>
+    <div class="list-card">
+      <div class="helper-text">A copy-ready recap of everyone's picks — paste this into a text message or email.</div>
+      <textarea id="recapText" readonly>${buildRecapText()}</textarea>
+      <div class="toolbar" style="margin-top:12px; margin-bottom:0;">
+        <button class="btn btn-primary" id="copy-recap-btn">Copy recap</button>
+      </div>
+    </div>
+    <div class="section-title">Edit this week's list</div>
+    <div class="list-card">
+      ${groups.map(group => `
+        <div class="area-heading" style="margin-top:16px;">${escapeHtml(group.area)}</div>
+        ${group.tasks.map(t=>`
+          <div class="weekedit-row">
+            <span class="weekedit-name">${escapeHtml(t.name)} <span class="task-points">${t.freq==='daily' ? taskClaimedPoints(t)+'/'+taskTotalPoints(t)+' pts' : taskTotalPoints(t)+' pt'+(taskTotalPoints(t)!==1?'s':'')}</span> <span class="weekedit-freq">${t.freq==='daily' ? '('+formatDayRanges(t.days)+')' : '('+t.freq+')'}</span></span>
+            <button class="icon-btn" data-remove="${t.id}" title="Remove from this week">✕</button>
+          </div>
+        `).join('')}
+      `).join('') || '<div class="empty-note">No tasks this week.</div>'}
+      <div class="add-row">
+        <select class="field" id="add-week-task">
+          <option value="">+ Add a task to this week…</option>
+          ${availableToAdd.map(mt=>`<option value="${mt.id}">${escapeHtml(mt.area ? mt.area + ' — ' + mt.name : mt.name)}</option>`).join('')}
+        </select>
+        <button class="btn btn-primary" id="add-week-task-btn">Add</button>
+      </div>
+    </div>
+  `;
+
+  panel.querySelectorAll('[data-remove]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      currentWeek.tasks = currentWeek.tasks.filter(t=>t.id!==btn.dataset.remove);
+      await saveWeek();
+      render();
+    });
+  });
+  document.getElementById('add-week-task-btn').addEventListener('click', async ()=>{
+    const sel = document.getElementById('add-week-task');
+    const taskId = sel.value;
+    if (!taskId) return;
+    const mt = masterTasks.find(m=>m.id===taskId);
+    const instance = {id:uid(), taskId:mt.id, name:mt.name, area:mt.area||'', freq:mt.freq, claimedBy:null};
+    if (mt.freq === 'daily'){
+      instance.days = {};
+      DAY_KEYS.forEach(d => { instance.days[d] = null; });
+    }
+    currentWeek.tasks.push(instance);
+    await saveWeek();
+    render();
+  });
+  document.getElementById('copy-recap-btn').addEventListener('click', ()=>{
+    const text = buildRecapText();
+    navigator.clipboard.writeText(text).then(()=>toast('Copied — paste it into your group chat')).catch(()=>toast('Could not copy — select the text manually'));
+  });
+}
+
+function formatPersonDayRanges(days, person){
+  if (!days) return '';
+  const indices = [];
+  DAY_KEYS.forEach((d,i)=>{ if (days[d] === person) indices.push(i); });
+  if (indices.length === 0) return '';
+  const ranges = [];
+  let start = indices[0], prev = indices[0];
+  for (let k=1; k<indices.length; k++){
+    if (indices[k] === prev+1){ prev = indices[k]; continue; }
+    ranges.push(start===prev ? DAY_LABELS[start] : `${DAY_LABELS[start]}\u2013${DAY_LABELS[prev]}`);
+    start = indices[k]; prev = indices[k];
+  }
+  ranges.push(start===prev ? DAY_LABELS[start] : `${DAY_LABELS[start]}\u2013${DAY_LABELS[prev]}`);
+  return ranges.join(', ');
+}
+
+function buildRecapText(){
+  const weekStart = new Date(currentWeek.weekStartISO);
+  let out = `🏠 Chore list — week of ${formatRange(weekStart)}\n\n`;
+  const claimable = currentWeek.tasks.filter(t=>t.freq!=='daily');
+  const dailyTasks = currentWeek.tasks.filter(t=>t.freq==='daily');
+  const label = t => t.area ? `${t.area} — ${t.name}` : t.name;
+  ROOMIES.forEach(p=>{
+    const tasks = claimable.filter(t=>t.claimedBy===p);
+    const myDaily = dailyTasks
+      .map(t => ({ t, range: formatPersonDayRanges(t.days, p) }))
+      .filter(x => x.range);
+    out += `${p}:\n`;
+    if (tasks.length===0 && myDaily.length===0) out += `  (nothing picked yet)\n`;
+    tasks.forEach(t=> out += `  • ${label(t)}\n`);
+    myDaily.forEach(x=> out += `  • ${label(x.t)}: ${x.range}\n`);
+    out += `\n`;
+  });
+  const unclaimed = claimable.filter(t=>!t.claimedBy);
+  if (unclaimed.length){
+    out += `Still up for grabs:\n`;
+    unclaimed.forEach(t=> out += `  • ${label(t)}\n`);
+  }
+  return out;
+}
+
+function formatDayRanges(days){
+  if (!days) return 'not scheduled yet';
+  const segments = [];
+  let i = 0;
+  while (i < DAY_KEYS.length){
+    const person = days[DAY_KEYS[i]] || null;
+    let j = i;
+    while (j + 1 < DAY_KEYS.length && (days[DAY_KEYS[j+1]] || null) === person) j++;
+    if (person){
+      const range = j > i ? `${DAY_LABELS[i]}\u2013${DAY_LABELS[j]}` : DAY_LABELS[i];
+      segments.push(`${person}: ${range}`);
+    }
+    i = j + 1;
+  }
+  return segments.length ? segments.join(', ') : 'not scheduled yet';
+}
+
+function renderFullListPanel(){
+  const panel = document.getElementById('panel-full');
+  const existingAreas = [...new Set(masterTasks.map(t => (t.area||'').trim()).filter(Boolean))];
+  panel.innerHTML = `
+    <div class="section-title">Full task list</div>
+    <div class="list-card">
+      <datalist id="area-suggestions">
+        ${existingAreas.map(a=>`<option value="${escapeAttr(a)}">`).join('')}
+      </datalist>
+      <div class="master-row" style="border-bottom:2px solid var(--border);">
+        <div class="col-label">Task</div><div class="col-label">Area</div><div class="col-label">Frequency</div><div class="col-label">Months</div><div class="col-label">Active</div><div></div>
+      </div>
+      ${masterTasks.map(t=>`
+        <div class="master-row" data-row="${t.id}">
+          <input type="text" data-field="name" value="${escapeAttr(t.name)}">
+          <input type="text" data-field="area" value="${escapeAttr(t.area || '')}" list="area-suggestions" placeholder="Area">
+          <select data-field="freq">
+            ${['daily','weekly','monthly','seasonal'].map(f=>`<option value="${f}" ${t.freq===f?'selected':''}>${f}</option>`).join('')}
+          </select>
+          <div class="months-cell">
+            ${t.freq==='seasonal' ? MONTH_NAMES.map((m,i)=>`<label><input type="checkbox" data-month="${i}" ${t.months.includes(i)?'checked':''}>${m}</label>`).join('') : '<span style="opacity:.4">—</span>'}
+          </div>
+          <input type="checkbox" data-field="active" ${t.active?'checked':''}>
+          <button class="icon-btn" data-delete="${t.id}" title="Delete task">🗑</button>
+        </div>
+      `).join('')}
+      <div class="add-row">
+        <input type="text" class="field" id="new-task-name" placeholder="New task name…">
+        <input type="text" class="field" id="new-task-area" list="area-suggestions" placeholder="Area (e.g. Kitchen)" style="flex:0 0 160px;">
+        <select class="field" id="new-task-freq" style="flex:0 0 130px;">
+          <option value="daily">daily</option>
+          <option value="weekly" selected>weekly</option>
+          <option value="monthly">monthly</option>
+          <option value="seasonal">seasonal</option>
+        </select>
+        <button class="btn btn-primary" id="new-task-btn">Add task</button>
+      </div>
+    </div>
+    <div class="helper-text" style="text-align:center;">Changes here update the master list. They won't change this week's already-generated list — use "Weekly Send" for that.</div>
+  `;
+
+  panel.querySelectorAll('.master-row[data-row]').forEach(row=>{
+    const id = row.dataset.row;
+    const task = masterTasks.find(t=>t.id===id);
+
+    row.querySelector('[data-field="name"]').addEventListener('change', async (e)=>{
+      task.name = e.target.value;
+      await saveMaster();
+    });
+    row.querySelector('[data-field="area"]').addEventListener('change', async (e)=>{
+      task.area = e.target.value;
+      await saveMaster();
+      renderFullListPanel();
+    });
+    row.querySelector('[data-field="freq"]').addEventListener('change', async (e)=>{
+      task.freq = e.target.value;
+      await saveMaster();
+      renderFullListPanel();
+    });
+    row.querySelector('[data-field="active"]').addEventListener('change', async (e)=>{
+      task.active = e.target.checked;
+      await saveMaster();
+    });
+    row.querySelectorAll('[data-month]').forEach(cb=>{
+      cb.addEventListener('change', async (e)=>{
+        const mIdx = parseInt(e.target.dataset.month);
+        if (e.target.checked){
+          if (!task.months.includes(mIdx)) task.months.push(mIdx);
+        } else {
+          task.months = task.months.filter(m=>m!==mIdx);
+        }
+        await saveMaster();
+      });
+    });
+    row.querySelector('[data-delete]')?.addEventListener('click', async ()=>{
+      if (!confirm(`Delete "${task.name}" from the master list?`)) return;
+      masterTasks = masterTasks.filter(t=>t.id!==id);
+      await saveMaster();
+      renderFullListPanel();
+    });
+  });
+
+  document.getElementById('new-task-btn').addEventListener('click', async ()=>{
+    const nameInput = document.getElementById('new-task-name');
+    const areaInput = document.getElementById('new-task-area');
+    const freqSelect = document.getElementById('new-task-freq');
+    const name = nameInput.value.trim();
+    if (!name) return;
+    masterTasks.push({id:uid(), name, area:areaInput.value.trim(), freq:freqSelect.value, months:[], active:true});
+    await saveMaster();
+    renderFullListPanel();
+    toast('Task added to master list');
+  });
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeAttr(s){ return escapeHtml(s); }
+
+// ---------- boot ----------
+(async function init(){
+  try{
+    await loadAll();
+    render();
+  }catch(e){
+    document.getElementById('app').innerHTML = `<div class="empty-note">Something went wrong loading the board: ${e.message}</div>`;
+  }
+})();
+</script>
+</body>
+</html>
